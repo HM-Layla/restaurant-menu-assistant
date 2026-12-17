@@ -49,7 +49,7 @@ def _ask_groq(system: str, question: str) -> str:
 
     client = groq.Groq()  # reads GROQ_API_KEY from the environment
     response = client.chat.completions.create(
-        model=os.getenv("GROQ_MODEL", "llama-3.1-8b-instant"),
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": question},
