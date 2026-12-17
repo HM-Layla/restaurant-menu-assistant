@@ -1,13 +1,3 @@
----
-title: Restaurant Menu Assistant
-emoji: 🍽️
-colorFrom: green
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Restaurant Menu Assistant
 
 ![CI/CD](https://github.com/HM-Layla/restaurant-menu-assistant/actions/workflows/ci.yml/badge.svg)
@@ -17,11 +7,12 @@ with an automated evaluation to measure answer quality.
 
 ## Features
 - Web chat interface with Streamlit (`app.py`) and a terminal chat (`main.py`)
-- Provider switch in `.env`: local **Ollama** (free) or **Claude API**, without code changes (`llm.py`)
+- Provider switch in `.env`, without code changes (`llm.py`):
+  local **Ollama** (free), **Groq** free API, or the **Claude API**
 - Automated eval: 21 questions with keyword grading (`run_eval.py`, `evals.json`)
-- CI/CD with GitHub Actions: lint (ruff) and unit tests (pytest) on every push,
-  then automatic deployment to Hugging Face Spaces
-- Free hosting: Ollama and the model run inside the Docker container (`Dockerfile`, `start.sh`)
+- CI/CD with GitHub Actions: lint (ruff) and unit tests (pytest) on every push;
+  only a green build is released to the `production` branch, which Streamlit Community Cloud deploys
+- $0 hosting: Streamlit Community Cloud + Groq free tier
 
 ## Results
 
@@ -36,8 +27,8 @@ Failures of the baseline:
 
 ## Architecture
 ```
-git push → GitHub Actions: ruff + pytest → (if green) push to Hugging Face Space
-                                                       → Docker build: Ollama + qwen2.5:3b + Streamlit
+git push (main) → GitHub Actions: ruff + pytest → (if green) update the "production" branch
+                                                             → Streamlit Community Cloud redeploys the app (Groq)
 ```
 
 CI tests the code (deterministic, free). The LLM eval is run locally when the prompt or model changes,
@@ -62,7 +53,7 @@ ruff check . && pytest # lint and unit tests
 
 ## Limitations
 - Each question is sent alone: the model does not see earlier messages, so follow-up questions do not work yet.
-- The free hosting runs a 3B model on a shared CPU: answers take 10-30 seconds.
+- The live demo uses Groq's free tier: it has daily rate limits, so the demo may pause when they are reached.
 
 ## Roadmap
 - [ ] Better prompt + temperature 0

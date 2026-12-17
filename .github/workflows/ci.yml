@@ -25,17 +25,18 @@ jobs:
       - name: Unit tests
         run: pytest -v
 
+  # Streamlit Community Cloud redeploys the app whenever the "production" branch changes.
+  # This job moves "production" to the new commit only when the tests passed.
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Push to Hugging Face Space
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE }}
-        run: git push --force "https://${HF_SPACE%%/*}:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
+      - name: Release to the production branch
+        run: git push --force origin HEAD:production

@@ -23,7 +23,7 @@ def check(answer: str, case: dict) -> list[str]:
 def main() -> None:
     cases = json.loads(Path("evals.json").read_text(encoding="utf-8"))
     provider = os.getenv("LLM_PROVIDER", "ollama")
-    model = os.getenv("OLLAMA_MODEL" if provider == "ollama" else "ANTHROPIC_MODEL")
+    model = os.getenv(f"{provider.upper()}_MODEL")
     print(f"Running {len(cases)} evals with {provider} / {model}\n")
 
     passed = 0

@@ -19,3 +19,9 @@ def test_anthropic_provider_is_used(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "anthropic")
     monkeypatch.setattr(llm, "_ask_anthropic", lambda system, question: "from claude")
     assert llm.ask("system", "question") == "from claude"
+
+
+def test_groq_provider_is_used(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setattr(llm, "_ask_groq", lambda system, question: "from groq")
+    assert llm.ask("system", "question") == "from groq"
